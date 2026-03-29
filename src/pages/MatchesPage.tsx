@@ -140,11 +140,13 @@ export default function MatchesPage() {
           <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
               <h2 className="text-3xl font-black text-gray-900 dark:text-white tracking-tighter uppercase">Tournament <span className="text-morocco-red">Schedule</span></h2>
-              <select className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300 py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-morocco-red/10 shadow-sm cursor-pointer hover:border-morocco-red/30 transition-all">
-                <option>All Stages</option>
-                <option>Group Stage</option>
-                <option>Round of 16</option>
-                <option>Quarter Finals</option>
+              <select className="bg-[#1a1d24] border border-[#2a2d35] hover:border-[#e63946] text-[#8a8f9e] hover:text-white py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-white/10 shadow-lg cursor-pointer transition-all appearance-none pr-10 relative" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238a8f9e'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundPosition: 'right 16px center', backgroundRepeat: 'no-repeat', backgroundSize: '16px' }}>
+                <option className="bg-[#1a1d24] text-white">All Stages</option>
+                <option className="bg-[#1a1d24] text-white">Group Stage</option>
+                <option className="bg-[#1a1d24] text-white">Round of 16</option>
+                <option className="bg-[#1a1d24] text-white">Quarter-Finals</option>
+                <option className="bg-[#1a1d24] text-white">Semi-Finals</option>
+                <option className="bg-[#1a1d24] text-white">Final</option>
               </select>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
