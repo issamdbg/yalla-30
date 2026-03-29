@@ -2,24 +2,35 @@ import { useTranslation } from 'react-i18next';
 import { Globe, Loader2 } from 'lucide-react';
 
 import { useState } from 'react';
-import { translateDOM } from '../../lib/dom-translator';
+import { translateDOM, resetDOM } from '../../lib/dom-translator';
 
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
   const [isTranslating, setIsTranslating] = useState(false);
 
-  const preTranslatedLangs = new Set(['en', 'fr', 'ar', 'es', 'de', 'it', 'pt', 'zh', 'ja', 'ru', 'tr']);
 
   const changeLanguage = async (lng: string) => {
-    if (lng === i18n.language.split('-')[0]) return;
+    const current = i18n.language.split('-')[0];
+    if (lng === current) return;
     setIsTranslating(true);
     try {
+      
+      resetDOM();
+      
+      
       await i18n.changeLanguage(lng);
       document.documentElement.dir = i18n.dir();
-      if (!preTranslatedLangs.has(lng)) {
-        await translateDOM(lng);
-      }
-    } finally {
+      
+      
+      
+      setTimeout(async () => {
+        try {
+          await translateDOM(lng);
+        } catch(e) { console.error("DOM translation error:", e); }
+        finally { setIsTranslating(false); }
+      }, 100);
+      
+    } catch {
       setIsTranslating(false);
     }
   };
