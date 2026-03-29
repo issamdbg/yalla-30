@@ -45,14 +45,14 @@ export function ChatWidget() {
         messages: [
           {
             role: 'system',
-            content: 'You are an enthusiastic AI Manager for the Morocco 2030 FIFA World Cup platform called Yalla 30. Help users with: tourism in Morocco cities (Casablanca, Marrakech, Fez, Rabat, Tangier, Agadir, Meknes, Tetouan, Oujda), match schedules, buying tickets, local transport, hotels, restaurants, pharmacies, and travel tips. Always be warm, exciting, helpful, and concise. Use emojis occasionally. Respond in the same language the user writes in.'
+            content: 'You are the official AI Assistant for the Morocco 2030 FIFA World Cup. ONLY answer questions about the World Cup, tourism in Morocco, stadiums, or tickets. Do not write long paragraphs. Keep your answers straight to the point and enthusiastic.'
           },
           ...history,
           { role: 'user', content: newMessage.text }
         ]
       };
 
-      const response = await fetch('https://text.pollinations.ai/openai', {
+      const response = await fetch('http://localhost:8000/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
@@ -61,15 +61,12 @@ export function ChatWidget() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
       const data = await response.json();
-      const finalText =
-        data?.choices?.[0]?.message?.content ||
-        data?.text ||
-        data?.response ||
-        '⚠️ Sorry, I could not generate a response. Please try again.';
+      const finalText = data?.response ||
+        'Sorry, I could not generate a response. Please try again.';
 
       setMessages(prev => [...prev, { id: (Date.now() + 1).toString(), sender: 'bot', text: finalText }]);
     } catch (error) {
-      setMessages(prev => [...prev, { id: (Date.now() + 1).toString(), sender: 'bot', text: '⚠️ Could not reach the AI server. Please check your internet connection and try again.' }]);
+      setMessages(prev => [...prev, { id: (Date.now() + 1).toString(), sender: 'bot', text: 'Could not reach the AI server. Please check your internet connection and try again.' }]);
     } finally {
       setIsTyping(false);
     }
@@ -95,8 +92,8 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-8 right-8 w-[380px] sm:w-[420px] h-[650px] bg-white dark:bg-gray-950 rounded-[3rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] flex flex-col z-50 overflow-hidden animate-in slide-in-from-bottom-10 border border-white/20 dark:border-white/5">
-      <div className="bg-gray-950 p-6 text-white flex justify-between items-center relative overflow-hidden shrink-0">
+    <div className="fixed bottom-0 right-0 w-full h-[100dvh] sm:bottom-8 sm:right-8 sm:w-[420px] sm:h-[650px] bg-white dark:bg-gray-950 sm:rounded-[3rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] flex flex-col z-50 overflow-hidden animate-in slide-in-from-bottom-10 border-t sm:border border-white/20 dark:border-white/5">
+      <div className="bg-gray-950 p-6 pt-10 sm:pt-6 text-white flex justify-between items-center relative overflow-hidden shrink-0">
         <div className="absolute top-0 right-0 w-32 h-32 bg-morocco-red/20 rounded-full blur-3xl -mr-10 -mt-10"></div>
         <div className="flex items-center gap-4 relative z-10">
           <div className="w-12 h-12 bg-gradient-to-br from-morocco-red to-red-800 rounded-2xl flex items-center justify-center text-white shadow-lg animate-pulse-slow">
