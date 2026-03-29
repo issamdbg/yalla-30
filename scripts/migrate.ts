@@ -10,7 +10,7 @@ import { tourism } from '../src/data/tourism.ts';
 import { news } from '../src/data/news.ts';
 import { groups } from '../src/data/groups.ts';
 
-// read env manually since dotenv wasnt cooperating with ts-node
+
 const envPath = resolve(process.cwd(), '.env');
 const envContent = readFileSync(envPath, 'utf-8');
 const env: Record<string, string> = {};

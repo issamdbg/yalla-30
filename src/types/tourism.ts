@@ -1,5 +1,5 @@
 export type BudgetTier = 'low' | 'medium' | 'premium';
-export type TourismCategory = 'hotel' | 'restaurant' | 'attraction' | 'transport' | 'pharmacy';
+export type TourismCategory = 'hotel' | 'restaurant' | 'attraction' | 'transport' | 'pharmacy' | 'hospital' | 'school';
 
 export interface TourismItem {
   id: string;
@@ -13,4 +13,8 @@ export interface TourismItem {
   description: string;
   coordinates: [number, number];
   routeUrl?: string;
+  tags?: {
+    tag_source: "auto" | "manual";
+    values: string[];
+  };
 }
