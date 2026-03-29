@@ -1,16 +1,20 @@
 import { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { translateDOM } from '../lib/dom-translator';
 import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { tourism as staticTourism } from '../data/tourism';
-import type { TourismItem, BudgetTier } from '../types/tourism';
+import type { TourismItem } from '../types/tourism';
 import { cities as allCities } from '../data/cities';
 import { TourismCard } from '../components/ui/TourismCard';
 import { CultureSection } from '../components/ui/CultureSection';
-import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation } from 'lucide-react';
+import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { stadiums } from '../data/stadiums';
+import { CategoryFilters, type FilterState } from '../components/ui/CategoryFilters';
+import { addAutoTags } from '../utils/tagger';
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -49,10 +53,10 @@ export function TourismPage() {
   const [detectedCity, setDetectedCity] = useState<string | null>(null);
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['all']);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
-  const [selectedBudget, setSelectedBudget] = useState<BudgetTier | 'all'>('all');
-  const [sortBy, setSortBy] = useState('Highest Rated');
+  const [advancedFilters, setAdvancedFilters] = useState<FilterState | null>(null);
   const [tourism, setTourism] = useState<TourismItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     const fetchCity = async () => {
@@ -82,7 +86,7 @@ export function TourismPage() {
     if (!db) { setLoading(false); return; }
     const q = query(collection(db, 'tourism'), orderBy('rating', 'desc'));
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const fbData = snapshot.docs.map(doc => ({ ...doc.data() } as TourismItem));
+      const fbData = snapshot.docs.map(doc => addAutoTags({ ...doc.data() } as TourismItem));
       const combinedData = [...fbData, ...staticTourism];
 
       const uniqueData = Object.values(
@@ -105,30 +109,62 @@ export function TourismPage() {
                             item.cityId.toLowerCase().includes(searchQuery.toLowerCase());
 
       const matchesCategory = selectedCategories.includes('all') || selectedCategories.includes(item.category);
-      const matchesBudget = selectedBudget === 'all' || item.budget === selectedBudget;
       const matchesCity = selectedCities.length === 0 || selectedCities.some(c => item.cityId.toLowerCase().includes(c.toLowerCase()) || item.address.toLowerCase().includes(c.toLowerCase()));
 
-      return matchesSearch && matchesCategory && matchesBudget && matchesCity;
+      return matchesSearch && matchesCategory && matchesCity;
     });
 
-    if (sortBy === 'Highest Rated') {
+    
+    if (advancedFilters) {
+      if (advancedFilters.budget.length > 0) {
+        const mappedBudgets = advancedFilters.budget.map(b => b.includes('Low') ? 'low' : b.includes('Mid') ? 'medium' : 'premium');
+        result = result.filter(item => mappedBudgets.includes(item.budget));
+      }
+      
+      const multiSelectTags = [...advancedFilters.cuisine, ...advancedFilters.dietary, ...advancedFilters.service, ...advancedFilters.feedback];
+      if (multiSelectTags.length > 0) {
+        result = result.filter(item => {
+          if (!item.tags?.values) return false;
+          
+          
+          
+          return multiSelectTags.every(filterTag => item.tags!.values.includes(filterTag));
+        });
+      }
+    }
+
+    const currentSort = advancedFilters?.sort && advancedFilters.sort !== 'recommended' ? advancedFilters.sort : 'Highest Rated';
+
+    if (currentSort === 'highest_rated' || currentSort === 'Highest Rated') {
       result.sort((a,b) => b.rating - a.rating);
-    } else if (sortBy === 'Price: Low to High') {
+    } else if (currentSort === 'Price: Low to High') {
       const w: Record<string, number> = { low: 1, medium: 2, premium: 3 };
       result.sort((a,b) => w[a.budget] - w[b.budget]);
-    } else if (sortBy === 'Price: High to Low') {
+    } else if (currentSort === 'Price: High to Low') {
       const w: Record<string, number> = { low: 1, medium: 2, premium: 3 };
       result.sort((a,b) => w[b.budget] - w[a.budget]);
     }
 
     return result;
-  }, [tourism, searchQuery, selectedCategories, selectedCities, selectedBudget, sortBy]);
+  }, [tourism, searchQuery, selectedCategories, selectedCities, advancedFilters]);
+
+  
+  useEffect(() => {
+    if (i18n.language && i18n.language !== 'en' && filteredTourism.length > 0) {
+      const timer = setTimeout(() => {
+        translateDOM(i18n.language).catch(console.error);
+      }, 300); 
+      return () => clearTimeout(timer);
+    }
+  }, [filteredTourism, i18n.language]);
 
   const categories = [
     { id: 'all', label: 'All', icon: <Compass className="w-4 h-4" /> },
     { id: 'attraction', label: 'Attractions', icon: <MapIcon className="w-4 h-4" /> },
     { id: 'hotel', label: 'Hotels', icon: <Building className="w-4 h-4" /> },
     { id: 'restaurant', label: 'Restaurants', icon: <Coffee className="w-4 h-4" /> },
+    { id: 'hospital', label: 'Hospitals', icon: <Stethoscope className="w-4 h-4" /> },
+    { id: 'school', label: 'Schools', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'transport', label: 'Transport', icon: <Train className="w-4 h-4" /> },
     { id: 'pharmacy', label: 'Pharmacies', icon: <Plus className="w-4 h-4" /> },
   ];
@@ -205,12 +241,9 @@ export function TourismPage() {
                 <button
                   key={cat.id}
                   onClick={() => {
-                    setSelectedCategories(prev => {
+                    setSelectedCategories(() => {
                       if (cat.id === 'all') return ['all'];
-                      const filtered = prev.filter(c => c !== 'all');
-                      return filtered.includes(cat.id) 
-                        ? (filtered.length === 1 ? ['all'] : filtered.filter(c => c !== cat.id))
-                        : [...filtered, cat.id];
+                      return [cat.id]; 
                     });
                   }}
                   className={`flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all ${
@@ -223,6 +256,15 @@ export function TourismPage() {
                   {cat.label}
                 </button>
               ))}
+            </div>
+
+            <div className="mt-6 -mx-8 sm:-mx-10 md:mx-0 px-8 sm:px-10 md:px-0">
+              {selectedCategories.length === 1 && selectedCategories[0] !== 'all' && (
+                <CategoryFilters 
+                  activeCategory={selectedCategories[0]} 
+                  onFilterChange={setAdvancedFilters} 
+                />
+              )}
             </div>
 
             <div className="mt-8 border-t border-white/10 pt-8">
@@ -251,61 +293,18 @@ export function TourismPage() {
             </div>
           </div>
 
-          <div className="lg:w-80 border-t lg:border-t-0 lg:border-l border-white/10 dark:border-white/5 pt-8 lg:pt-0 lg:pl-8 flex flex-col justify-between">
-            <div>
-              <h3 className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-6">Budget Level</h3>
-              <div className="flex gap-3">
-                {[
-                  { id: 'all', label: 'All' },
-                  { id: 'low', label: '$' },
-                  { id: 'medium', label: '$$' },
-                  { id: 'premium', label: '$$$' }
-                ].map(b => (
-                  <button 
-                     key={b.id}
-                    onClick={() => setSelectedBudget(b.id as BudgetTier | 'all')}
-                    className={`flex-1 py-3.5 rounded-2xl font-black text-xs transition-all text-center ${
-                      selectedBudget === b.id 
-                        ? 'bg-morocco-gold text-white shadow-xl shadow-morocco-gold/20 scale-110' 
-                        : 'bg-white/50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 hover:bg-white dark:hover:bg-gray-700'
-                    }`}
-                  >
-                    {b.label}
-                  </button>
-                ))}
-              </div>
-            </div>
 
-            <div className="mt-8 pt-8 border-t border-white/10 dark:border-white/5">
-              <h3 className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-6">Sort Results</h3>
-              <div className="relative group">
-                <select 
-                  value={sortBy} 
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full bg-white/50 dark:bg-gray-950 border border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300 py-4 px-6 rounded-2xl text-[10px] font-black uppercase tracking-widest focus:outline-none focus:ring-4 focus:ring-morocco-red/10 shadow-sm cursor-pointer hover:border-morocco-red/30 transition-all appearance-none"
-                >
-                  <option className="bg-white dark:bg-gray-900">Highest Rated</option>
-                  <option className="bg-white dark:bg-gray-900">Closest to Stadiums</option>
-                  <option className="bg-white dark:bg-gray-900">Price: Low to High</option>
-                  <option className="bg-white dark:bg-gray-900">Price: High to Low</option>
-                </select>
-                <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-morocco-gold">
-                  <ArrowRight className="w-4 h-4 rotate-90" />
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="mb-10">
           <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter uppercase">
-            Found <span className="text-morocco-red">{filteredTourism.length}</span> Local Gems
+            Found <span className="text-morocco-red">{filteredTourism.length}</span> {selectedCategories[0] !== 'all' ? categories.find(c => c.id === selectedCategories[0])?.label || 'Local Gems' : 'Local Gems'}
           </h2>
           <div className="w-20 h-1.5 bg-morocco-gold mt-4 rounded-full"></div>
         </div>
 
         {filteredTourism.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-6">
             {filteredTourism.map((item, idx) => (
               <div key={item.id} className="animate-in fade-in slide-in-from-bottom-8 duration-700" style={{ animationDelay: `${idx * 0.05}s` }}>
                 <TourismCard item={item} />
@@ -320,7 +319,7 @@ export function TourismPage() {
             <h3 className="text-2xl font-black text-gray-900 dark:text-white mb-2 uppercase tracking-tight">No results found</h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium mb-8">Try adjusting your filters or search query.</p>
             <button 
-              onClick={() => { setSearchQuery(''); setSelectedCategories(['all']); setSelectedCities([]); setSelectedBudget('all'); }}
+              onClick={() => { setSearchQuery(''); setSelectedCategories(['all']); setSelectedCities([]); setAdvancedFilters(null); }}
               className="px-8 py-4 bg-morocco-red text-white font-black text-xs uppercase tracking-widest rounded-xl hover:scale-105 transition-all shadow-xl shadow-morocco-red/20"
             >
               Clear all filters

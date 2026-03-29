@@ -1,9 +1,12 @@
 import type { TourismItem } from '../types/tourism';
+import { addAutoTags } from '../utils/tagger';
 import { topHotels } from './topHotels';
 import { topRestaurants } from './topRestaurants';
 import { topTransport } from './topTransport';
+import { topHospitals } from './topHospitals';
+import { topSchools } from './topSchools';
 
-export const tourism: TourismItem[] = [
+const rawTourism: TourismItem[] = [
   {
     id: "t1",
     name: "Royal Mansour Marrakech",
@@ -698,5 +701,11 @@ export const tourism: TourismItem[] = [
 
   ...topRestaurants,
 
-  ...topTransport
+  ...topTransport,
+
+  ...topHospitals,
+
+  ...topSchools
 ];
+
+export const tourism: TourismItem[] = rawTourism.map(addAutoTags);
