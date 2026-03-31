@@ -82,11 +82,11 @@ export function ChatWidget() {
     return (
       <button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 right-8 w-20 h-20 bg-morocco-red text-white flex items-center justify-center rounded-[2rem] shadow-[0_20px_40px_-10px_rgba(193,39,45,0.4)] hover:scale-110 hover:bg-red-700 transition-all z-50 group border border-white/20 overflow-hidden"
+        className="fixed bottom-8 right-8 w-14 h-14 bg-morocco-red text-white flex items-center justify-center rounded-2xl shadow-[0_20px_40px_-10px_rgba(193,39,45,0.4)] hover:scale-110 hover:bg-red-700 transition-all z-50 group border border-white/20 overflow-hidden"
       >
         <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-        <span className="absolute -top-1 -right-1 bg-morocco-gold text-[10px] font-black w-6 h-6 flex items-center justify-center rounded-lg shadow-xl animate-bounce">1</span>
-        <MessageSquare className="w-8 h-8 group-hover:rotate-12 transition-transform" />
+        <span className="absolute -top-1 -right-1 bg-morocco-gold text-[8px] font-black w-5 h-5 flex items-center justify-center rounded-lg shadow-xl animate-bounce">1</span>
+        <MessageSquare className="w-6 h-6 group-hover:rotate-12 transition-transform" />
       </button>
     );
   }

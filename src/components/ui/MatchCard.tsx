@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react';
+import { MapPin, Route } from 'lucide-react';
 import { teams } from '../../data/teams';
 import type { Match } from '../../data/matches';
 import { stadiums } from '../../data/stadiums';
@@ -29,9 +29,10 @@ const getFlagUrl = (isoCode: string, name: string) => {
 
 interface MatchCardProps {
   match: Match;
+  onStadiumClick?: (stadiumId: string) => void;
 }
 
-export function MatchCard({ match }: MatchCardProps) {
+export function MatchCard({ match, onStadiumClick }: MatchCardProps) {
   const { t } = useTranslation();
   
   const homeTeam = teams.find(t => t.id === match.homeTeamId);
@@ -138,11 +139,22 @@ export function MatchCard({ match }: MatchCardProps) {
       </div>
 
       {}
-      <div className="border-t border-[#2a2d35] py-2 flex items-center justify-center gap-1 z-10 bg-black/10">
-        <MapPin className="w-3 h-3 text-[#8a8f9e]" />
-        <span className="text-[11px] text-[#8a8f9e] font-medium tracking-wide">
-          {stadium?.name}
-        </span>
+      <div className="border-t border-[#2a2d35] py-2 flex items-center justify-between px-4 z-10 bg-black/10">
+        <div className="flex items-center gap-1">
+          <MapPin className="w-3 h-3 text-[#8a8f9e]" />
+          <span className="text-[11px] text-[#8a8f9e] font-medium tracking-wide">
+            {stadium?.name}
+          </span>
+        </div>
+        
+        {onStadiumClick && match.stadiumId && (
+          <button
+            onClick={() => onStadiumClick(match.stadiumId!)}
+            className="text-[10px] font-black uppercase tracking-widest text-[#e63946] hover:text-white bg-[#e63946]/10 hover:bg-[#e63946] px-2.5 py-1 rounded-md transition-all flex items-center gap-1"
+          >
+            <Route className="w-3 h-3" /> Nearby
+          </button>
+        )}
       </div>
 
       <style dangerouslySetInnerHTML={{__html: `
