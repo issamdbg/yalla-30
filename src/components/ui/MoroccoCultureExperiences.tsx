@@ -182,7 +182,6 @@ export function MoroccoCultureExperiences() {
         </div>
       </section>
 
-      {/* Moroccan Foods Horizontal Showcase */}
       <section className="py-32 bg-bg-deep relative overflow-hidden">
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-morocco-gold/20 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
