@@ -4,7 +4,7 @@
   <h1>Yalla 30 — Morocco 2030 World Cup Platform</h1>
 
   <p>
-    A next-generation digital companion for international visitors attending the <strong>2030 FIFA World Cup</strong> in Morocco. Engineered with a specialized hybrid database architecture and a fully private, locally-hosted Artificial Intelligence Assistant.
+    A next-generation digital companion for international visitors attending the <strong>2030 FIFA World Cup</strong> in Morocco. Engineered with a specialized hybrid database architecture, a fully private local AI Assistant, and a <strong>Tensor-based Proximity Inference Engine</strong> for stadium-to-tourism routing.
   </p>
 
   <p>
@@ -46,6 +46,11 @@ Instead of relying on costly, rate-limited cloud APIs (like OpenAI), this projec
 * **Hardware Safe**: Designed strictly to run on standard CPU RAM — perfectly optimized so it does not require an Nvidia GPU or complex CUDA configurations.
 * **Privacy First**: Everything you type into the frontend React ChatWidget is processed entirely offline on your `localhost:8000`. No data leaves your machine.
 
+### 3. PyTorch Proximity Routing (ML-Driven)
+The backend now features a specialized `/proximity` endpoint that leverages **PyTorch Tensors** to calculate geodesic distances (Haversine) in parallel across the entire tourism dataset.
+* **Vectorized Computation**: Transforms raw coordinates into mathematical tensors to find the nearest hospitals, restaurants, and transport hubs relative to any World Cup stadium in the Kingdom.
+* **Neural Space Extraction**: Efficiently handles large-scale point-of-interest data for sub-millisecond response times.
+
 ---
 
 ## 🚀 Getting Started
@@ -85,10 +90,11 @@ npm run dev
 
 | Feature Capability | Technical Implementation |
 |---|---|
-| **Stadium Clash Match Cards** | A dynamic CSS engine that actively parses the `ISO` home/away teams, maps their real-world national colors, and generates complex CSS `linear-gradients` on a sleek, dark-themed responsive layout. Includes real-time `@keyframes` CSS animations for "🔴 LIVE" badges. |
-| **Tourism Discovery Engine** | Rendered via horizontal compact row cards. Utilizes our custom `tagger.ts` utility which automatically scans the string description of a tourism item, detects semantic phrases ("open 24 hours", "halal", "budget"), and assigns color-coded Emoji pills automatically. |
-| **Live DOM Translation** | A completely custom translation engine utilizing the React Router `useLocation()` lifecycle. It traverses the raw HTML DOM, connects to the Google Translation API, aggressively caches translations locally in-memory (`Map`), and re-injects localized text natively into Arabic, French, etc., without losing React's visual `Framer Motion` states. |
-| **Interactive Map Generation** | Uses `React-Leaflet v5` to generate high-performance vector tiles displaying custom golden points-of-interest markers and custom red stadium pins across the Moroccan map. |
+| **Stadium Proximity Routing** | An ML-powered routing system that utilizes the PyTorch backend to find the closest clinical and hospitality services for fans. Results are rendered in a sleek, side-scrolling overlay with live distance metrics. |
+| **Kingdom History Timeline** | A premium, immersive timeline in the Tourism page that chronicles 1200 years of Moroccan heritage using staggered scroll animations, zellige-patterned backdrops, and metallic gold accents. |
+| **Tourism Discovery Engine** | Rendered via horizontal compact row cards. Includes a specialized **Moroccan Gastronomy** dataset with 20+ authentic dishes, descriptions, and high-quality photography. Utilizes our `tagger.ts` utility for automatic feature pill generation. |
+| **Live DOM Translation** | A completely custom translation engine utilizing the React Router `useLocation()` lifecycle. It re-injects localized text natively into Arabic, French, etc., while preserving complex `Framer Motion` states. |
+| **Interactive Map Generation** | Uses `React-Leaflet v5` to generate high-performance vector tiles displaying custom golden points-of-interest markers and custom red stadium pins. |
 
 ---
 
