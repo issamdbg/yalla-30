@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { moroccanFoods } from '../../data/moroccanFood';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const stats = [
   { value: '12', label: 'UNESCO World Heritage Sites' },
@@ -58,6 +59,17 @@ const fadeUp = {
 
 export function MoroccoCultureExperiences() {
   const [flipped, setFlipped] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const scrollAmount = window.innerWidth < 768 ? 300 : 450;
+      scrollRef.current.scrollBy({ 
+        left: direction === 'left' ? -scrollAmount : scrollAmount, 
+        behavior: 'smooth' 
+      });
+    }
+  };
 
   return (
     <div className="bg-bg-deep text-white">
@@ -174,15 +186,37 @@ export function MoroccoCultureExperiences() {
       <section className="py-32 bg-bg-deep relative overflow-hidden">
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-morocco-gold/20 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-24">
-            <p className="text-[10px] text-morocco-red font-black uppercase tracking-[0.4em] mb-4">Tastes of the Kingdom</p>
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 text-white">Culinary <span className="gold-text-gradient">Delights</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto font-medium leading-relaxed">
-              Discover the legendary flavors, intricate spices, and ancient recipes that make Moroccan gastronomy world-renowned.
-            </p>
-          </motion.div>
+          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-2xl">
+              <p className="text-[10px] text-morocco-red font-black uppercase tracking-[0.4em] mb-4">Tastes of the Kingdom</p>
+              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 text-white">Culinary <span className="gold-text-gradient">Delights</span></h2>
+              <p className="text-gray-400 font-medium leading-relaxed">
+                Discover the legendary flavors, intricate spices, and ancient recipes that make Moroccan gastronomy world-renowned.
+              </p>
+            </motion.div>
+            
+            <div className="flex gap-3">
+              <button 
+                onClick={() => scroll('left')}
+                className="w-14 h-14 rounded-2xl glass-morphism flex items-center justify-center text-morocco-gold hover:bg-morocco-gold hover:text-white transition-all duration-300"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button 
+                onClick={() => scroll('right')}
+                className="w-14 h-14 rounded-2xl glass-morphism flex items-center justify-center text-morocco-gold hover:bg-morocco-gold hover:text-white transition-all duration-300"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
 
-          <div className="flex overflow-x-auto gap-8 pb-16 snap-x snap-mandatory no-scrollbar">
+          <div 
+            ref={scrollRef}
+            className="flex overflow-x-auto gap-8 pb-16 snap-x snap-mandatory no-scrollbar scroll-smooth"
+          >
             {moroccanFoods.map((food, i) => (
               <motion.div
                 key={food.id}
@@ -211,4 +245,5 @@ export function MoroccoCultureExperiences() {
     </div>
   );
 }
+
 
