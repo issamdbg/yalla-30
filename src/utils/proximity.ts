@@ -6,15 +6,11 @@ export interface ProximityResult {
   transport: (TourismItem & { distanceKm: number }) | null;
 }
 
-/**
- * Asynchronous inference integration module for the Python ML Backend.
- */
 export async function getStadiumProximity(
   stadiumCoords: [number, number],
   items: TourismItem[]
 ): Promise<ProximityResult | null> {
   try {
-    // 1. Preprocess items for transport payload
     const payloadItems = items
       .filter(item => item.coordinates && item.coordinates.length === 2)
       .map(item => ({
@@ -25,7 +21,6 @@ export async function getStadiumProximity(
 
     if (payloadItems.length === 0) return null;
 
-    // 2. Perform tensor routing on Backend
     const response = await fetch('http://localhost:8000/proximity', {
       method: 'POST',
       headers: {
@@ -44,7 +39,6 @@ export async function getStadiumProximity(
 
     const mlInference = await response.json();
 
-    // 3. Hydrate IDs back to rich UI components
     const hydrate = (inferredData: any) => {
       if (!inferredData) return null;
       const original = items.find(i => i.id === inferredData.id);
