@@ -9,6 +9,7 @@ import { cities as allCities } from '../data/cities';
 import { TourismCard } from '../components/ui/TourismCard';
 import { CultureSection } from '../components/ui/CultureSection';
 import { MoroccoCultureExperiences } from '../components/ui/MoroccoCultureExperiences';
+import { MoroccoInfoSection } from '../components/ui/MoroccoInfoSection';
 import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -440,6 +441,7 @@ export function TourismPage() {
         </div>
       </div>
 
+      <MoroccoInfoSection />
       <MoroccoCultureExperiences />
       <CultureSection />
     </div>
