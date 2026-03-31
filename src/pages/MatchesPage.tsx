@@ -8,6 +8,10 @@ import { matches as staticMatches } from '../data/matches';
 import { MatchCard } from '../components/ui/MatchCard';
 import { GroupTable } from '../components/ui/GroupTable';
 import { NewsCard } from '../components/ui/NewsCard';
+import { StadiumProximityPanel } from '../components/ui/StadiumProximityPanel';
+import { stadiums } from '../data/stadiums';
+import { tourism as staticTourism } from '../data/tourism';
+import { getStadiumProximity } from '../utils/proximity';
 import { Search, Calendar as CalendarIcon, List, Newspaper, Trophy, Ticket, Bell, ArrowRight } from 'lucide-react';
 
 export default function MatchesPage() {
@@ -18,6 +22,24 @@ export default function MatchesPage() {
   const [news, setNews] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [ticketCategory, setTicketCategory] = useState('all');
+  const [proximityStadiumId, setProximityStadiumId] = useState<string | null>(null);
+
+  const activeStadium = proximityStadiumId ? stadiums.find(s => s.id === proximityStadiumId) || null : null;
+  const [activeProximity, setActiveProximity] = useState<any>(null);
+
+  useEffect(() => {
+    if (activeStadium) {
+      getStadiumProximity(activeStadium.coordinates, staticTourism)
+        .then(result => {
+          setActiveProximity(result);
+        })
+        .catch(() => {
+          setActiveProximity(null);
+        });
+    } else {
+      setActiveProximity(null);
+    }
+  }, [proximityStadiumId]);
 
   useEffect(() => {
     if (!db) { setLoading(false); return; }
@@ -228,6 +250,11 @@ export default function MatchesPage() {
           </div>
         )}
       </div>
+      <StadiumProximityPanel
+        stadium={activeStadium}
+        proximity={activeProximity}
+        onClose={() => setProximityStadiumId(null)}
+      />
     </div>
   );
 }

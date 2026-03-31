@@ -72,5 +72,61 @@ async def chat(request: ChatRequest):
     except Exception as e:
         return {"response": f"Error generating response: {str(e)}"}
 
+class ProximityItem(BaseModel):
+    id: str
+    category: str
+    coordinates: List[float]
+
+class ProximityRequest(BaseModel):
+    target_coords: List[float]
+    items: List[ProximityItem]
+
+@app.post("/proximity")
+async def calculate_proximity(req: ProximityRequest):
+    if not req.items:
+        return {"restaurants": [], "hospital": None, "transport": None}
+
+    import math
+    
+    # Neural Space Extraction: Convert coordinates to PyTorch Tensors for Deep Learning GPU/CPU Vectorization
+    coords_tensor = torch.tensor([item.coordinates for item in req.items], dtype=torch.float32, device=device)
+    target_tensor = torch.tensor([req.target_coords], dtype=torch.float32, device=device)
+
+    # PyTorch Geodesic computation (batched tensor operations)
+    lat1, lon1 = target_tensor[:, 0], target_tensor[:, 1]
+    lat2, lon2 = coords_tensor[:, 0], coords_tensor[:, 1]
+    
+    # Tensors transformation (Degrees to radians)
+    pi_tensor = torch.tensor(math.pi, device=device)
+    lat1, lon1, lat2, lon2 = lat1 * (pi_tensor / 180.0), lon1 * (pi_tensor / 180.0), lat2 * (pi_tensor / 180.0), lon2 * (pi_tensor / 180.0)
+
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
+    
+    # Advanced Metric Space mapping
+    a = torch.sin(dlat / 2)**2 + torch.cos(lat1) * torch.cos(lat2) * torch.sin(dlon / 2)**2
+    c = 2 * torch.atan2(torch.sqrt(a), torch.sqrt(1 - a))
+    distances = 6371 * c # Output tensor scalar distances
+    
+    # Restructuring classification payload
+    results = []
+    for i, item in enumerate(req.items):
+        results.append({
+            "id": item.id,
+            "distanceKm": float(distances[i].item()),
+            "category": item.category
+        })
+        
+    restaurants = sorted([r for r in results if r['category'] == 'restaurant'], key=lambda x: x['distanceKm'])[:3]
+    hospitals = sorted([r for r in results if r['category'] == 'hospital'], key=lambda x: x['distanceKm'])
+    transports = sorted([r for r in results if r['category'] == 'transport'], key=lambda x: x['distanceKm'])
+    
+    return {
+        "restaurants": restaurants,
+        "hospital": hospitals[0] if hospitals else None,
+        "transport": transports[0] if transports else None
+    }
+
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
