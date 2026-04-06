@@ -49,20 +49,7 @@ export function Footer() {
               Your official interactive guide to the 2030 World Cup in Morocco. Plan, explore, and experience the best of Moroccan hospitality.
             </p>
 
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {['🇬🇧', '🇫🇷', '🇲🇦', '🇪🇸', '🇩🇪', '🇮🇹'].map((flag) => (
-                <span
-                  key={flag}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg text-base transition-transform hover:scale-110 cursor-pointer"
-                  style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.07)',
-                  }}
-                >
-                  {flag}
-                </span>
-              ))}
-            </div>
+
           </div>
 
           <div>
