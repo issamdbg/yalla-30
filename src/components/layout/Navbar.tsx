@@ -48,6 +48,7 @@ export function Navbar() {
     { path: '/', label: t('nav.home') },
     { path: '/matches', label: t('nav.matches') },
     { path: '/tourism', label: t('nav.tourism') },
+    { path: '/store', label: t('nav.store') },
   ];
 
   const isActive = (path: string) => location.pathname === path;

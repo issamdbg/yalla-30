@@ -10,6 +10,7 @@ import { TourismPage } from './pages/TourismPage.tsx';
 import LoginPage from './pages/LoginPage.tsx';
 import SignupPage from './pages/SignupPage.tsx';
 import ForgotPasswordPage from './pages/ForgotPasswordPage.tsx';
+import { StorePage } from './pages/StorePage.tsx';
 import { ChatWidget } from './components/assistant/ChatWidget.tsx';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 
@@ -43,6 +44,7 @@ function App() {
             <Route path="/matches" element={<MatchesPage />} />
             <Route path="/tickets" element={<Navigate to="/matches" replace />} />
             <Route path="/tourism" element={<TourismPage />} />
+            <Route path="/store" element={<StorePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
