@@ -1,4 +1,4 @@
-import { Users, Info } from 'lucide-react';
+import { Users } from 'lucide-react';
 
 export function AdminUsersPage() {
   return (
