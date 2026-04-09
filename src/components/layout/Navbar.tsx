@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, X, ArrowRight, ShoppingBag, Heart, User } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { CurrencyExchange } from './CurrencyExchange';
 import { auth } from '../../lib/firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import type { User as FirebaseUser } from 'firebase/auth';
@@ -137,6 +138,7 @@ export function Navbar() {
 
             <div className="hidden md:flex items-center gap-6">
               <div className="flex items-center gap-4">
+                <CurrencyExchange />
                 <LanguageSwitcher />
                 
                 <button 
@@ -231,6 +233,7 @@ export function Navbar() {
                   </span>
                 )}
               </button>
+              <CurrencyExchange />
               <LanguageSwitcher />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
