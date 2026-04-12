@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Helmet } from 'react-helmet-async';
 import { translateDOM } from '../lib/dom-translator';
 import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
@@ -10,7 +11,8 @@ import { TourismCard } from '../components/ui/TourismCard';
 import { CultureSection } from '../components/ui/CultureSection';
 import { MoroccoCultureExperiences } from '../components/ui/MoroccoCultureExperiences';
 import { MoroccoInfoSection } from '../components/ui/MoroccoInfoSection';
-import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap } from 'lucide-react';
+import { LocationProximity } from '../components/ui/LocationProximity';
+import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap, Landmark, CircleDollarSign, Handshake, Briefcase } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -56,6 +58,7 @@ export function TourismPage() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['all']);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [advancedFilters, setAdvancedFilters] = useState<FilterState | null>(null);
+  const [showProximity, setShowProximity] = useState(true);
   const [tourism, setTourism] = useState<TourismItem[]>([]);
   const [loading, setLoading] = useState(true);
   const { i18n } = useTranslation();
@@ -123,13 +126,10 @@ export function TourismPage() {
         result = result.filter(item => mappedBudgets.includes(item.budget));
       }
       
-      const multiSelectTags = [...advancedFilters.cuisine, ...advancedFilters.dietary, ...advancedFilters.service, ...advancedFilters.feedback];
+      const multiSelectTags = [...advancedFilters.cuisine, ...advancedFilters.dietary, ...advancedFilters.service, ...advancedFilters.feedback, ...(advancedFilters.domain || [])];
       if (multiSelectTags.length > 0) {
         result = result.filter(item => {
           if (!item.tags?.values) return false;
-          
-          
-          
           return multiSelectTags.every(filterTag => item.tags!.values.includes(filterTag));
         });
       }
@@ -169,6 +169,9 @@ export function TourismPage() {
     { id: 'school', label: 'Schools', icon: <GraduationCap className="w-4 h-4" /> },
     { id: 'transport', label: 'Transport', icon: <Train className="w-4 h-4" /> },
     { id: 'pharmacy', label: 'Pharmacies', icon: <Plus className="w-4 h-4" /> },
+    { id: 'bank', label: 'Bank', icon: <Landmark className="w-4 h-4" /> },
+    { id: 'exchange', label: 'Money Exchange', icon: <CircleDollarSign className="w-4 h-4" /> },
+    { id: 'company', label: 'Companies', icon: <Briefcase className="w-4 h-4" /> },
   ];
 
   if (loading) {
@@ -181,7 +184,13 @@ export function TourismPage() {
 
   return (
     <div className="bg-bg-light dark:bg-gray-950 min-h-screen pb-20 transition-colors">
-      <div className="relative h-[500px] flex items-center justify-center overflow-hidden bg-gray-950">
+      <Helmet>
+        <title>Discover Morocco — Tourism Guide | Yalla 30</title>
+        <meta name="description" content="Explore Morocco’s best hotels, restaurants, attractions, hospitals, and transport for the 2030 World Cup. Interactive map, AI proximity routing, and curated local gems." />
+        <meta property="og:title" content="Discover Morocco | Yalla 30 Tourism Guide" />
+        <meta property="og:description" content="Hotels, restaurants, attractions, and transport for World Cup visitors in Morocco." />
+      </Helmet>
+      <div className="relative h-[550px] flex items-center justify-center overflow-hidden bg-gray-950">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?q=80&w=2000&auto=format&fit=crop" 
@@ -219,8 +228,8 @@ export function TourismPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div className="glass-morphism rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-white/20 dark:border-white/5 flex flex-col lg:flex-row gap-8 mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
+        <div className="glass-morphism rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-white/20 dark:border-white/5 flex flex-col lg:flex-row gap-8 mb-10">
           <div className="flex-1">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em]">Explore Categories</h3>
@@ -260,7 +269,7 @@ export function TourismPage() {
               ))}
             </div>
 
-            <div className="mt-6 -mx-8 sm:-mx-10 md:mx-0 px-8 sm:px-10 md:px-0">
+            <div className="mt-6 -mx-8 sm:-mx-10 md:mx-0 px-8 sm:px-10 md:px-0 relative z-50">
               {selectedCategories.length === 1 && selectedCategories[0] !== 'all' && (
                 <CategoryFilters 
                   activeCategory={selectedCategories[0]} 
@@ -293,9 +302,16 @@ export function TourismPage() {
                 ))}
               </div>
             </div>
+
+
+            {showProximity && (
+              <div className="mt-8 border-t border-white/10 pt-8">
+                <h3 className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-6">AI Proximity Engine</h3>
+                <LocationProximity onIgnore={() => setShowProximity(false)} />
+              </div>
+            )}
+
           </div>
-
-
         </div>
 
         <div className="mb-10">
@@ -329,75 +345,77 @@ export function TourismPage() {
           </div>
         )}
 
-        <div className="mt-24 mb-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
+        <div className="mt-8 mb-6">
+          <div className="flex flex-col lg:flex-row gap-10 items-stretch">
+            <div className="lg:w-1/3 flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 text-morocco-red font-black text-[10px] uppercase tracking-[0.3em] mb-4">
                 <MapIcon className="w-4 h-4" />
                 Interactive Map
               </div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter uppercase leading-none">
+              <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tighter uppercase leading-none mb-6">
                 Explore on a <br/><span className="text-morocco-red">Map</span>
               </h2>
+              <p className="text-gray-500 dark:text-gray-400 font-medium leading-relaxed">
+                All hotels, restaurants, attractions, and stadiums plotted on a live map of Morocco. Explore the kingdom with real-time AI proximity routing and curated destinations.
+              </p>
             </div>
-            <p className="text-gray-500 dark:text-gray-400 max-w-md font-medium">All hotels, restaurants, attractions, and stadiums plotted on a live map of Morocco.</p>
-          </div>
 
-          <div className="w-full h-[520px] rounded-[2rem] overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800">
-            <MapContainer
-              center={[31.7917, -7.0926]}
-              zoom={5}
-              style={{ height: '100%', width: '100%' }}
-            >
-              <FlyToCity city={selectedCities.length > 0 ? selectedCities[selectedCities.length - 1] : null} />
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-              />
+            <div className="lg:w-2/3 h-[520px] rounded-[2.5rem] overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800 relative z-10">
+              <MapContainer
+                center={[31.7917, -7.0926]}
+                zoom={5}
+                style={{ height: '100%', width: '100%' }}
+              >
+                <FlyToCity city={selectedCities.length > 0 ? selectedCities[selectedCities.length - 1] : null} />
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+                />
 
-              {selectedCategories.includes('all') && stadiums.map(stadium => (
-                <Marker key={stadium.id} position={stadium.coordinates} icon={stadiumMapIcon}>
-                  <Popup>
-                    <div className="w-56 overflow-hidden">
-                      <img src={stadium.image} alt={stadium.name} className="w-full h-24 object-cover rounded-lg mb-2" />
-                      <div className="flex items-center gap-1 text-[8px] font-black text-red-600 uppercase tracking-widest mb-1">
-                        <Navigation className="w-3 h-3" /> Stadium
-                      </div>
-                      <p className="font-black text-gray-900 text-sm">{stadium.name}</p>
-                      <p className="text-[10px] text-gray-500">{stadium.cityId} · {stadium.capacity.toLocaleString()} seats</p>
-                    </div>
-                  </Popup>
-                </Marker>
-              ))}
-
-              {staticTourism.filter(item => selectedCategories.includes('all') || selectedCategories.includes(item.category)).map((item, idx) => {
-                const sameCoords = staticTourism.filter((t, i) =>
-                  i < idx &&
-                  t.coordinates[0] === item.coordinates[0] &&
-                  t.coordinates[1] === item.coordinates[1]
-                ).length;
-                const jLat = item.coordinates[0] + (sameCoords > 0 ? Math.sin(sameCoords) * 0.0005 : 0);
-                const jLng = item.coordinates[1] + (sameCoords > 0 ? Math.cos(sameCoords) * 0.0005 : 0);
-                return (
-                  <Marker key={item.id} position={[jLat, jLng]} icon={tourismMapIcon}>
+                {selectedCategories.includes('all') && stadiums.map(stadium => (
+                  <Marker key={stadium.id} position={stadium.coordinates} icon={stadiumMapIcon}>
                     <Popup>
                       <div className="w-56 overflow-hidden">
-                        <img src={item.image} alt={item.name} className="w-full h-24 object-cover rounded-lg mb-2" />
-                        <div className="flex items-center gap-1 text-[8px] font-black text-yellow-600 uppercase tracking-widest mb-1">
-                          <Star className="w-3 h-3 fill-current" /> {item.category}
+                        <img src={stadium.image} alt={stadium.name} className="w-full h-24 object-cover rounded-lg mb-2" />
+                        <div className="flex items-center gap-1 text-[8px] font-black text-red-600 uppercase tracking-widest mb-1">
+                          <Navigation className="w-3 h-3" /> Stadium
                         </div>
-                        <p className="font-black text-gray-900 text-sm">{item.name}</p>
-                        <p className="text-[10px] text-gray-500">{item.cityId} · ★ {item.rating}</p>
+                        <p className="font-black text-gray-900 text-sm">{stadium.name}</p>
+                        <p className="text-[10px] text-gray-500">{stadium.cityId} · {stadium.capacity.toLocaleString()} seats</p>
                       </div>
                     </Popup>
                   </Marker>
-                );
-              })}
-            </MapContainer>
+                ))}
+
+                {filteredTourism.map((item, idx) => {
+                  const sameCoords = filteredTourism.filter((t, i) =>
+                    i < idx &&
+                    t.coordinates[0] === item.coordinates[0] &&
+                    t.coordinates[1] === item.coordinates[1]
+                  ).length;
+                  const jLat = item.coordinates[0] + (sameCoords > 0 ? Math.sin(sameCoords) * 0.0005 : 0);
+                  const jLng = item.coordinates[1] + (sameCoords > 0 ? Math.cos(sameCoords) * 0.0005 : 0);
+                  return (
+                    <Marker key={item.id} position={[jLat, jLng]} icon={tourismMapIcon}>
+                      <Popup>
+                        <div className="w-56 overflow-hidden">
+                          <img src={item.image} alt={item.name} className="w-full h-24 object-cover rounded-lg mb-2" />
+                          <div className="flex items-center gap-1 text-[8px] font-black text-yellow-600 uppercase tracking-widest mb-1">
+                            <Star className="w-3 h-3 fill-current" /> {item.category}
+                          </div>
+                          <p className="font-black text-gray-900 text-sm">{item.name}</p>
+                          <p className="text-[10px] text-gray-500">{item.cityId} · ★ {item.rating}</p>
+                        </div>
+                      </Popup>
+                    </Marker>
+                  );
+                })}
+              </MapContainer>
+            </div>
           </div>
         </div>
 
-        <div className="mt-16">
+        <div className="mt-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 text-morocco-gold font-black text-[10px] uppercase tracking-[0.3em] mb-4">

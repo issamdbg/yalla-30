@@ -5,6 +5,9 @@ import { topRestaurants } from './topRestaurants';
 import { topTransport } from './topTransport';
 import { topHospitals } from './topHospitals';
 import { topSchools } from './topSchools';
+import { topBanks } from './topBanks';
+import { topExchanges } from './topExchanges';
+import { topCompanies } from './topCompanies';
 
 const rawTourism: TourismItem[] = [
   {
@@ -705,7 +708,13 @@ const rawTourism: TourismItem[] = [
 
   ...topHospitals,
 
-  ...topSchools
+  ...topSchools,
+
+  ...topBanks,
+
+  ...topExchanges,
+
+  ...topCompanies
 ];
 
 export const tourism: TourismItem[] = rawTourism.map(addAutoTags);

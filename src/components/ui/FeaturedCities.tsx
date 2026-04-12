@@ -23,7 +23,7 @@ export function FeaturedCities() {
 
   return (
     <section
-      className="pt-16 pb-32 relative overflow-hidden"
+      className="py-12 relative overflow-hidden"
       style={{ background: '#080A0F' }}
     >
 
@@ -38,7 +38,7 @@ export function FeaturedCities() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-8">
           <div className="max-w-xl">
             <div className="section-label mb-6">Destinations</div>
             <h2

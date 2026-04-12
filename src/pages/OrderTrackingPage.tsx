@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Package, Truck, CheckCircle, Clock, ArrowLeft, ShoppingBag } from 'lucide-react';
+import { Package, Truck, CheckCircle, Clock, ArrowLeft, ShoppingBag, Star } from 'lucide-react';
 import { useOrders } from '../context/OrderContext';
+import { useReviews } from '../context/ReviewContext';
+import { ReviewModal } from '../components/ui/ReviewModal';
 
 const STATUS_STEPS = [
   { key: 'Order Placed', icon: Clock, label: 'Order Placed', desc: 'Your order has been received' },
@@ -14,7 +17,9 @@ const STATUS_ORDER = ['Order Placed', 'Processing', 'Shipped', 'Delivered'];
 export function OrderTrackingPage() {
   const { id } = useParams<{ id: string }>();
   const { getOrder } = useOrders();
+  const { hasReviewed } = useReviews();
   const order = getOrder(id || '');
+  const [reviewTarget, setReviewTarget] = useState<{ id: string; name: string } | null>(null);
 
   if (!order) {
     return (
@@ -139,12 +144,39 @@ export function OrderTrackingPage() {
                   <p className="text-sm font-bold text-white truncate">{item.name}</p>
                   <p className="text-xs text-gray-500">Qty: {item.quantity}{item.size ? ` · Size: ${item.size}` : ''}</p>
                 </div>
-                <span className="text-sm font-bold text-white flex-shrink-0">${(item.price * item.quantity).toFixed(2)}</span>
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <span className="text-sm font-bold text-white">${(item.price * item.quantity).toFixed(2)}</span>
+                  {order.status === 'Delivered' && !hasReviewed(item.id) && (
+                    <button
+                      onClick={() => setReviewTarget({ id: item.id, name: item.name })}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all hover:scale-105"
+                      style={{
+                        background: 'rgba(212,175,55,0.1)',
+                        border: '1px solid rgba(212,175,55,0.25)',
+                        color: '#D4AF37',
+                      }}
+                    >
+                      <Star size={11} fill="currentColor" />
+                      Review
+                    </button>
+                  )}
+                  {order.status === 'Delivered' && hasReviewed(item.id) && (
+                    <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest">✓ Reviewed</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {reviewTarget && (
+        <ReviewModal
+          productId={reviewTarget.id}
+          productName={reviewTarget.name}
+          onClose={() => setReviewTarget(null)}
+        />
+      )}
     </div>
   );
 }

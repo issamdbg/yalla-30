@@ -74,7 +74,7 @@ export function MoroccoCultureExperiences() {
   return (
     <div className="bg-bg-deep text-white">
 
-      <section className="py-20 relative overflow-hidden">
+      <section className="py-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-morocco-gold/20 to-morocco-red/10 animate-pulse-slow pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -95,10 +95,10 @@ export function MoroccoCultureExperiences() {
         </div>
       </section>
 
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-morocco-gold/5 blur-[120px] rounded-full pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-20">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-10">
             <p className="text-[10px] text-morocco-red font-black uppercase tracking-[0.3em] mb-4">Heritage & Identity</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6">A Cultural <span className="gold-text-gradient">Mosaic</span></h2>
             <p className="text-gray-400 max-w-2xl mx-auto font-medium leading-relaxed">
@@ -139,10 +139,10 @@ export function MoroccoCultureExperiences() {
         </div>
       </section>
 
-      <section className="py-24 bg-bg-surface relative overflow-hidden">
+      <section className="py-6 bg-bg-surface relative overflow-hidden">
         <div className="absolute inset-0 grid-texture opacity-20 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-20">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-10">
             <p className="text-[10px] text-morocco-red font-black uppercase tracking-[0.3em] mb-4">Unforgettable Journeys</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter">Moroccan <span className="gold-text-gradient">Experiences</span></h2>
           </motion.div>
@@ -182,10 +182,10 @@ export function MoroccoCultureExperiences() {
         </div>
       </section>
 
-      <section className="py-32 bg-bg-deep relative overflow-hidden">
+      <section className="py-6 bg-bg-deep relative overflow-hidden">
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-morocco-gold/20 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-6 gap-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-2xl">
               <p className="text-[10px] text-morocco-red font-black uppercase tracking-[0.4em] mb-4">Tastes of the Kingdom</p>
               <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 text-white">Culinary <span className="gold-text-gradient">Delights</span></h2>

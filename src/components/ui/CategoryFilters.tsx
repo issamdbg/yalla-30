@@ -8,6 +8,7 @@ export interface FilterState {
   dietary: string[];
   service: string[];
   feedback: string[];
+  domain: string[];
   sort: string;
   openNow: boolean;
 }
@@ -23,6 +24,7 @@ const defaultFilters: FilterState = {
   dietary: [],
   service: [],
   feedback: [],
+  domain: [],
   sort: 'recommended',
   openNow: false,
 };
@@ -102,14 +104,18 @@ export function CategoryFilters({ activeCategory, onFilterChange }: CategoryFilt
     onFilterChange(defaultFilters);
   };
 
-  const hasActiveFilters = filters.budget.length > 0 || filters.cuisine.length > 0 || filters.dietary.length > 0 || filters.service.length > 0 || filters.feedback.length > 0 || filters.openNow || filters.sort !== 'recommended';
+  const hasActiveFilters = filters.budget.length > 0 || filters.cuisine.length > 0 || filters.dietary.length > 0 || filters.service.length > 0 || filters.feedback.length > 0 || filters.domain.length > 0 || filters.openNow || filters.sort !== 'recommended';
 
   return (
     <motion.div 
-      initial={{ height: 0, opacity: 0, overflow: 'hidden' }}
-      animate={{ height: 'auto', opacity: 1, transitionEnd: { overflow: 'visible' } }}
+      animate={{ height: 'auto', opacity: 1 }}
+      onAnimationComplete={() => {
+        const el = document.getElementById('category-filter-container');
+        if (el) el.style.overflow = 'visible';
+      }}
+      id="category-filter-container"
       exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
-      className="w-full bg-gray-950/50 border-y border-white/5 backdrop-blur-md"
+      className="w-full bg-gray-950/50 border-y border-white/5 backdrop-blur-md relative z-[100]"
     >
       <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4">
         
@@ -148,6 +154,21 @@ export function CategoryFilters({ activeCategory, onFilterChange }: CategoryFilt
               options={['Top Rated', 'Most Visited', 'Most Reviewed']} 
               selected={filters.feedback} 
               onChange={(val) => updateFilters('feedback', val)} 
+            />
+          </div>
+        )}
+
+        {/* Company Filters */}
+        {activeCategory === 'company' && (
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-gray-500 font-black text-xs uppercase tracking-widest mr-2 flex items-center gap-2">
+              <AlignLeft className="w-4 h-4" /> Filters
+            </span>
+            <MultiSelectDropdown 
+              label="Company Domain" 
+              options={['IT & Software', 'Telecom', 'Tech', 'Real Estate', 'Logistics', 'Transport', 'Industry', 'Mining', 'Automotive', 'Energy', 'Agriculture', 'Construction', 'Consulting', 'Tourism']} 
+              selected={filters.domain} 
+              onChange={(val) => updateFilters('domain', val)} 
             />
           </div>
         )}

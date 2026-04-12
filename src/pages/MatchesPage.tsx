@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { db } from '../lib/firebase';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import type { Match } from '../data/matches';
@@ -95,6 +96,12 @@ export default function MatchesPage() {
 
   return (
     <div className="bg-bg-light dark:bg-gray-950 min-h-screen pb-20 transition-colors">
+      <Helmet>
+        <title>{activeTab === 'tickets' ? 'Get Match Tickets' : activeTab === 'news' ? 'Tournament News' : activeTab === 'groups' ? 'Group Standings' : 'Match Schedule'} | Yalla 30 — Morocco 2030</title>
+        <meta name="description" content="Follow every match of the 2030 FIFA World Cup in Morocco. Live match calendar, group standings, latest news, and official ticket links." />
+        <meta property="og:title" content="2030 World Cup Match Schedule | Yalla 30" />
+        <meta property="og:description" content="Track tournament brackets, group standings, and secure your World Cup seats." />
+      </Helmet>
 
       <div className={`relative h-[400px] flex items-center justify-center overflow-hidden mb-12 ${activeTab === 'tickets' ? 'bg-morocco-red' : 'bg-gray-900'} transition-colors duration-500`}>
         <div className="absolute inset-0 z-0">

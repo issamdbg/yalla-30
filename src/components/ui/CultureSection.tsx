@@ -19,12 +19,12 @@ export function CultureSection() {
   };
 
   return (
-    <section className="py-24 bg-bg-light dark:bg-gray-950 transition-colors relative overflow-hidden" id="culture-section">
+    <section className="py-6 bg-bg-light dark:bg-gray-950 transition-colors relative overflow-hidden" id="culture-section">
       <div className="absolute top-1/4 -left-64 w-96 h-96 bg-morocco-gold/10 blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-1/4 -right-64 w-96 h-96 bg-morocco-red/10 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-6">
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }} 
             whileInView={{ opacity: 1, scale: 1 }} 
@@ -54,7 +54,7 @@ export function CultureSection() {
           </motion.p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
+        <div className="flex flex-wrap justify-center gap-3 mb-6">
           {tabs.map((tab) => (
             <button
               key={tab.id}

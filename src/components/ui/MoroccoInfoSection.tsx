@@ -30,7 +30,7 @@ const fadeUp = {
 
 export function MoroccoInfoSection() {
   return (
-    <section className="py-24 bg-bg-deep relative overflow-hidden">
+    <section className="py-6 bg-bg-deep relative overflow-hidden">
       {/* Background Textures */}
       <div className="absolute inset-0 grid-texture opacity-30 pointer-events-none" />
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-morocco-gold/30 to-transparent" />
@@ -41,7 +41,7 @@ export function MoroccoInfoSection() {
           whileInView="visible" 
           viewport={{ once: true, margin: "-100px" }} 
           variants={fadeUp} 
-          className="text-center mb-20"
+          className="text-center mb-10"
         >
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-10 h-[1px] bg-morocco-red" />

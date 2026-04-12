@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { translateDOM } from './lib/dom-translator';
+import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
 import MatchesPage from './pages/MatchesPage.tsx';
 import { TourismPage } from './pages/TourismPage.tsx';
@@ -21,6 +22,7 @@ import { ScrollToTop } from './components/layout/ScrollToTop';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { OrderProvider } from './context/OrderContext';
+import { ReviewProvider } from './context/ReviewContext';
 import { AdminGuard } from './components/admin/AdminGuard';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
@@ -61,10 +63,12 @@ function PublicLayout() {
 
 function App() {
   return (
+    <HelmetProvider>
     <BrowserRouter>
       <CartProvider>
         <WishlistProvider>
           <OrderProvider>
+            <ReviewProvider>
             <GlobalTranslator />
             <ScrollToTop />
             <Routes>
@@ -94,10 +98,12 @@ function App() {
                 <Route path="users" element={<AdminUsersPage />} />
               </Route>
             </Routes>
+            </ReviewProvider>
           </OrderProvider>
         </WishlistProvider>
       </CartProvider>
     </BrowserRouter>
+    </HelmetProvider>
   );
 }
 

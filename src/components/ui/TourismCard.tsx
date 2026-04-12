@@ -15,6 +15,9 @@ const categoryStats: Record<string, { icon: string, accent: string, bg: string }
   hotel: { icon: '🛎️', accent: '#f5c518', bg: '#2a2510' },
   attraction: { icon: '🗺️', accent: '#4caf50', bg: '#1a2e1a' },
   transport: { icon: '🚌', accent: '#00bcd4', bg: '#102a2e' },
+  bank: { icon: '🏦', accent: '#3f51b5', bg: '#1a1d30' },
+  exchange: { icon: '💱', accent: '#8bc34a', bg: '#1a301e' },
+  company: { icon: '🏢', accent: '#e91e63', bg: '#2e1a24' },
 };
 
 export function TourismCard({ item }: TourismCardProps) {

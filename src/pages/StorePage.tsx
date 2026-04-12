@@ -1,6 +1,7 @@
 import { Search, SlidersHorizontal, Plus, ShoppingBag, Check, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
@@ -32,13 +33,19 @@ export function StorePage() {
 
   return (
     <div className="min-h-screen pb-20 overflow-hidden relative">
-      {/* Background Ambience */}
+      <Helmet>
+        <title>Official Merchandise Store | Yalla 30 — Morocco 2030</title>
+        <meta name="description" content="Shop the official Yalla 30 merchandise store. Exclusive Morocco 2030 World Cup jerseys, souvenirs, accessories, and more. Free shipping on all orders." />
+        <meta property="og:title" content="Official Merchandise Store | Yalla 30" />
+        <meta property="og:description" content="Exclusive Morocco 2030 World Cup jerseys, souvenirs, and accessories." />
+      </Helmet>
+
       <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'rgba(193,39,45,0.06)' }} />
       <div className="absolute top-[30%] right-[10%] w-[400px] h-[400px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'rgba(212,175,55,0.04)' }} />
 
       <div className="pt-8 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto relative z-10">
 
-        {/* Header Section */}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-4" style={{ background: 'rgba(193,39,45,0.1)', border: '1px solid rgba(193,39,45,0.2)' }}>
@@ -52,7 +59,7 @@ export function StorePage() {
               Gear up for Morocco 2030. Browse our exclusive collection of jerseys, memorabilia, and officially licensed World Cup products.
             </p>
           </div>
-          {/* Search Bar */}
+
           <div className="relative w-full md:w-72">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
@@ -64,7 +71,7 @@ export function StorePage() {
             />
           </div>
         </div>
-        {/* Categories Bar */}
+
         <div className="flex items-center justify-between gap-4 mb-10 overflow-x-auto scrollbar-hide pb-2 border-b border-white/5">
           <div className="flex items-center gap-2 whitespace-nowrap">
             {categories.map((cat) => (
@@ -86,7 +93,7 @@ export function StorePage() {
             Filters
           </button>
         </div>
-        {/* Product Grid */}
+
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredProducts.map((product) => {
@@ -96,7 +103,7 @@ export function StorePage() {
                   key={product.id}
                   className="group relative bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 hover:border-white/20 flex flex-col"
                 >
-                  {/* Image Section */}
+
                   <div className="relative h-64 bg-black/20 flex items-center justify-center p-6 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
                     <Link to={`/store/product/${product.id}`} className="w-full h-full flex items-center justify-center">
@@ -106,7 +113,7 @@ export function StorePage() {
                         className="w-full h-full object-contain relative z-0 group-hover:scale-110 transition-transform duration-500"
                       />
                     </Link>
-                    {/* Badge */}
+
                     <div className="absolute top-4 left-4 z-20">
                       <span className="bg-morocco-red/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
                         {product.category}
@@ -123,7 +130,7 @@ export function StorePage() {
                       <Heart size={14} fill={isWishlisted(product.id) ? 'currentColor' : 'none'} />
                     </button>
                   </div>
-                  {/* Product Info */}
+
                   <div className="p-5 flex-grow flex flex-col">
                     <Link to={`/store/product/${product.id}`}>
                       <h3 className="text-white font-bold text-lg mb-1 hover:text-morocco-red transition-colors line-clamp-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>

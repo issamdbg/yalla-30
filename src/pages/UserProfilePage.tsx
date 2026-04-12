@@ -8,6 +8,8 @@ import type { User as FirebaseUser } from 'firebase/auth';
 import { useOrders } from '../context/OrderContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
+import { useReviews } from '../context/ReviewContext';
+import { ReviewModal } from '../components/ui/ReviewModal';
 
 const TABS = [
   { id: 'info', label: 'My Info', icon: User },
@@ -36,6 +38,8 @@ export function UserProfilePage() {
   const { orders } = useOrders();
   const { wishlist, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const { hasReviewed } = useReviews();
+  const [reviewTarget, setReviewTarget] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
     if (!auth) return;
@@ -173,9 +177,19 @@ export function UserProfilePage() {
                           </div>
                         )}
                       </div>
-                      <Link to={`/orders/${order.id}`} className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-white transition-colors">
-                        Track <ChevronRight size={12} />
-                      </Link>
+                      <div className="flex items-center gap-4">
+                        {order.status === 'Delivered' && order.items.some(item => !hasReviewed(item.id)) && (
+                          <button 
+                            onClick={() => setReviewTarget({ id: order.items[0].id, name: order.items[0].name })}
+                            className="text-xs font-bold text-morocco-gold hover:text-white transition-colors"
+                          >
+                            Review Items
+                          </button>
+                        )}
+                        <Link to={`/orders/${order.id}`} className="flex items-center gap-1 text-xs font-bold text-gray-400 hover:text-white transition-colors">
+                          Track <ChevronRight size={12} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 );
@@ -225,6 +239,14 @@ export function UserProfilePage() {
           </div>
         )}
       </div>
+
+      {reviewTarget && (
+        <ReviewModal
+          productId={reviewTarget.id}
+          productName={reviewTarget.name}
+          onClose={() => setReviewTarget(null)}
+        />
+      )}
     </div>
   );
 }

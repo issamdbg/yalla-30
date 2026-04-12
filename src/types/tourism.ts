@@ -1,5 +1,5 @@
 export type BudgetTier = 'low' | 'medium' | 'premium';
-export type TourismCategory = 'hotel' | 'restaurant' | 'attraction' | 'transport' | 'pharmacy' | 'hospital' | 'school';
+export type TourismCategory = 'hotel' | 'restaurant' | 'attraction' | 'transport' | 'pharmacy' | 'hospital' | 'school' | 'bank' | 'exchange' | 'company';
 
 export interface TourismItem {
   id: string;
