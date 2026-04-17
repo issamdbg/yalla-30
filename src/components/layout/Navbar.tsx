@@ -17,6 +17,7 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [imageError, setImageError] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { totalItems } = useCart();
   const { wishlistCount } = useWishlist();
@@ -25,6 +26,7 @@ export function Navbar() {
     if (!auth) return;
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+      setImageError(false);
     });
     return () => unsubscribe();
   }, []);
@@ -173,8 +175,8 @@ export function Navbar() {
                   />
                   <Link to="/profile" className="flex items-center gap-2 group">
                     <div className="w-8 h-8 rounded-xl overflow-hidden bg-white/10 border border-white/10 flex items-center justify-center group-hover:border-white/20 transition-colors">
-                      {user.photoURL
-                        ? <img src={user.photoURL} alt={user.displayName || ''} className="w-full h-full object-cover" />
+                      {user.photoURL && !imageError
+                        ? <img src={user.photoURL} alt={user.displayName || ''} className="w-full h-full object-cover" referrerPolicy="no-referrer" onError={() => setImageError(true)} />
                         : <User size={14} className="text-gray-400" />
                       }
                     </div>

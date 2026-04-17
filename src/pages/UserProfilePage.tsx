@@ -34,6 +34,7 @@ const STATUS_COLORS: Record<string, string> = {
 export function UserProfilePage() {
   const navigate = useNavigate();
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [imageError, setImageError] = useState(false);
   const [activeTab, setActiveTab] = useState('info');
   const { orders } = useOrders();
   const { wishlist, toggleWishlist } = useWishlist();
@@ -45,7 +46,10 @@ export function UserProfilePage() {
     if (!auth) return;
     const unsubscribe = onAuthStateChanged(auth, currentUser => {
       if (!currentUser) navigate('/login');
-      else setUser(currentUser);
+      else {
+        setUser(currentUser);
+        setImageError(false); // Reset error state on user change
+      }
     });
     return () => unsubscribe();
   }, [navigate]);
@@ -69,8 +73,8 @@ export function UserProfilePage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-              {avatar
-                ? <img src={avatar} alt={displayName} className="w-full h-full object-cover" />
+              {avatar && !imageError
+                ? <img src={avatar} alt={displayName} className="w-full h-full object-cover" referrerPolicy="no-referrer" onError={() => setImageError(true)} />
                 : <User size={28} className="text-gray-400" />
               }
             </div>

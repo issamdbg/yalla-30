@@ -14,12 +14,18 @@ const firebaseConfig = {
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
+let googleProvider: GoogleAuthProvider | null = null;
 
 try {
   if (firebaseConfig.apiKey) {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
     db = getFirestore(app);
+
+    googleProvider = new GoogleAuthProvider();
+    googleProvider.addScope('profile');
+    googleProvider.addScope('email');
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
   } else {
     console.warn("Firebase API key is missing. Firebase features will be disabled.");
   }
@@ -27,6 +33,5 @@ try {
   console.error("Failed to initialize Firebase:", error);
 }
 
-export { auth, db };
-export const googleProvider = new GoogleAuthProvider();
+export { auth, db, googleProvider };
 export default app;
