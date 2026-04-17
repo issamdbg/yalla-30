@@ -12,7 +12,7 @@ import { CultureSection } from '../components/ui/CultureSection';
 import { MoroccoCultureExperiences } from '../components/ui/MoroccoCultureExperiences';
 import { MoroccoInfoSection } from '../components/ui/MoroccoInfoSection';
 import { LocationProximity } from '../components/ui/LocationProximity';
-import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap, Landmark, CircleDollarSign, Handshake, Briefcase } from 'lucide-react';
+import { Search, Compass, Map as MapIcon, Coffee, Building, Train, Star, Sparkles, ArrowRight, Plus, MapPin, X, Navigation, Stethoscope, GraduationCap, Landmark, CircleDollarSign, Briefcase } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
